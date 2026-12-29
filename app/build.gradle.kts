@@ -607,17 +607,17 @@ dependencies {
     add("fullImplementation", libs.nicehttp)
     add("fullImplementation", libs.conscrypt.android)
     add("fullImplementation", "com.github.recloudstream.cloudstream:library:${libs.versions.cloudstream.get()}") {
-        exclude(group = "org.mozilla", module = "rhino")
-        exclude(group = "com.github.AmarullisVFX", module = "newpipeextractor")
-        exclude(group = "com.github.AmaryllisVFX", module = "newpipeextractor")
-        exclude(group = "com.github.AmaryllisVFX.newpipeextractor")
-        exclude(group = "info.debatty", module = "java-string-similarity")
+ exclude(group = "org.mozilla", module = "rhino")
+ exclude(group = "com.github.AmarullisVFX", module = "newpipeextractor")
+ exclude(group = "com.github.AmaryllisVFX", module = "newpipeextractor")
+ exclude(group = "com.github.AmaryllisVFX.newpipeextractor")
+ exclude(group = "info.debatty", module = "java-string-similarity")
     }
 
     // Markdown rendering
     implementation(libs.markdown.renderer.m3)
 
-    add("fullImplementation", libs.crypto.js)
+ add("fullImplementation", libs.crypto.js)
     // QR code + local server for addon management
     implementation(libs.nanohttpd)
     implementation(libs.zxing.core)
@@ -636,26 +636,28 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     // Performance profiling
-    implementation("androidx.metrics:metrics-performance:1.0.0-rc01")  // JankStats
-    debugImplementation("androidx.compose.runtime:runtime-tracing")
+ implementation("androidx.metrics:metrics-performance:1.0.0-rc01") // JankStats
+ debugImplementation("androidx.compose.runtime:runtime-tracing")
 
-    add("fullImplementation", "org.webjars.npm:crypto-js:4.2.0")
+ add("fullImplementation", "org.webjars.npm:crypto-js:4.2.0")
 
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.espresso.core)
-    testImplementation("junit:junit:4.13.2")
-    testImplementation(kotlin("test"))
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
-    testImplementation("io.mockk:mockk:1.13.12")
-    testImplementation("com.squareup.okhttp3:mockwebserver:5.3.2")
-    testRuntimeOnly("org.json:json:20250517")
-    debugImplementation("androidx.compose.ui:ui-tooling")
+ testImplementation("junit:junit:4.13.2")
+ testImplementation(kotlin("test"))
+ testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
+ testImplementation("io.mockk:mockk:1.13.12")
+ testImplementation("com.squareup.okhttp3:mockwebserver:5.3.2")
+ testRuntimeOnly("org.json:json:20250517")
+ debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
 
 extra["usenetSdkDirectory"] = android.sdkDirectory.absolutePath
 extra["usenetNdkVersion"] = android.ndkVersion
 apply(from = rootProject.file("native/usenet/android.gradle.kts"))
+
+apply(from = "nuvio-fonts.gradle.kts")
